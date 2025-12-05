@@ -10,9 +10,7 @@ func _ready() -> void:
 	
 func _physics_process(delta: float) -> void:
 	var local_pos = $Ground.get_local_mouse_position()
-	print("Local pos: %s" %local_pos)
 	var coords = $Ground.local_to_map(local_pos)
-	print("Coords: %s" %coords)
 	var cell_type = $Ground.get_cell_atlas_coords(coords)
 	if cell_type != Vector2i(-1, -1):
 		overlap_tile.show()
@@ -26,7 +24,6 @@ func _physics_process(delta: float) -> void:
 			overlap_tile.modulate = Color()
 	else:
 		overlap_tile.hide()
-	print("Cell Type: %s" %cell_type)
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("zoom_up"):
@@ -36,3 +33,4 @@ func _input(event: InputEvent) -> void:
 		if $Camera2D.zoom.x < 0.1:
 			return
 		$Camera2D.zoom -= Vector2(0.1, 0.1)
+		

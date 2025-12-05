@@ -13,12 +13,14 @@ config_version=5
 config/name="Rogue Druid"
 run/main_scene="uid://b5ovgpaj8kxkx"
 config/features=PackedStringArray("4.5", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://ckc0gjh87tqnq"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
 
 [editor]
 
@@ -41,4 +43,3 @@ zoom_down={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-anti_aliasing/quality/msaa_2d=3

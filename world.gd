@@ -24,13 +24,16 @@ func _physics_process(delta: float) -> void:
 			overlap_tile.modulate = Color()
 	else:
 		overlap_tile.hide()
+		coordsLabel.hide()
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("zoom_up"):
-		$Camera2D.zoom += Vector2(0.1, 0.1)
-		$Camera2D.position = lerp($Camera2D.position, get_local_mouse_position(), 0.1)
-	elif event.is_action_pressed("zoom_down"):
-		if $Camera2D.zoom.x < 0.1:
+		$Camera2D.zoom += Vector2.ONE
+		return
+	if event.is_action_pressed("zoom_down"):
+		if $Camera2D.zoom.x <= 0.5:
 			return
-		$Camera2D.zoom -= Vector2(0.1, 0.1)
-		
+		if $Camera2D.zoom.x <= 1:
+			$Camera2D.zoom = Vector2.ONE / 2
+		else:
+			$Camera2D.zoom -= Vector2.ONE

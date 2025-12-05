@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5h5l72v2lsjo"]
+
+[ext_resource type="Texture2D" uid="uid://ckc0gjh87tqnq" path="res://assets/Ball.png" id="1_x8fbi"]
+
+[node name="Ball" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_x8fbi")
+offset = Vector2(0, -32)

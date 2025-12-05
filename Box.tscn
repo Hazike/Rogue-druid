@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dpbxakyptvemo"]
+
+[ext_resource type="Texture2D" uid="uid://cy5gir8kxy1ao" path="res://assets/TowerPrototype 64-64.png" id="1_0bkxv"]
+
+[node name="Tree" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_0bkxv")
+offset = Vector2(0, -32)

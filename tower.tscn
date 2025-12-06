@@ -1,9 +1,30 @@
-[gd_scene load_steps=2 format=3 uid="uid://bl4tx2we6y4rn"]
+[gd_scene load_steps=4 format=3 uid="uid://bl4tx2we6y4rn"]
 
 [ext_resource type="Texture2D" uid="uid://inkeaoupmxyd" path="res://assets/Tree.png" id="1_k1sas"]
+[ext_resource type="Script" uid="uid://c4cqeutkucwrh" path="res://Tower.gd" id="1_vedim"]
 
-[node name="Tree" type="Node2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_vedim"]
+radius = 160.0
+
+[node name="Tree" type="Node2D" groups=["Tower"]]
+script = ExtResource("1_vedim")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_k1sas")
 offset = Vector2(0, -32)
+
+[node name="Range" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Range"]
+scale = Vector2(2, 1)
+shape = SubResource("CircleShape2D_vedim")
+debug_color = Color(1, 1, 1, 0)
+
+[node name="ShootTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="Range" to="." method="_on_range_area_entered"]
+[connection signal="area_exited" from="Range" to="." method="_on_range_area_exited"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Rogue Druid"
-run/main_scene="uid://b5ovgpaj8kxkx"
+run/main_scene="uid://b2wbcrby8q0pc"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="uid://ckc0gjh87tqnq"
 
@@ -19,8 +19,9 @@ config/icon="uid://ckc0gjh87tqnq"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/stretch/mode="viewport"
-window/stretch/scale_mode="integer"
+mouse_cursor/custom_image="uid://dd2bxc8b54sr6"
+mouse_cursor/custom_image_hotspot=Vector2(5, 0)
+mouse_cursor/tooltip_position_offset=Vector2(0, 0)
 
 [editor]
 

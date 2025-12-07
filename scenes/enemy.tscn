@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://vun7o2bt03od"]
 
-[ext_resource type="Script" uid="uid://piwcjnja83v4" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Script" uid="uid://piwcjnja83v4" path="res://scripts/enemy.gd" id="1_4gyqm"]
 [ext_resource type="Texture2D" uid="uid://d3fxiu0kvo4pw" path="res://assets/Enemy.png" id="1_7k104"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qi2p4"]

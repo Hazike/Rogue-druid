@@ -1,16 +1,16 @@
 [gd_scene load_steps=4 format=3 uid="uid://bl4tx2we6y4rn"]
 
-[ext_resource type="Texture2D" uid="uid://inkeaoupmxyd" path="res://assets/Tree.png" id="1_k1sas"]
-[ext_resource type="Script" uid="uid://c4cqeutkucwrh" path="res://Tower.gd" id="1_vedim"]
+[ext_resource type="Script" uid="uid://c4cqeutkucwrh" path="res://scripts/Tower.gd" id="1_ay4al"]
+[ext_resource type="Texture2D" uid="uid://inkeaoupmxyd" path="res://assets/Tree.png" id="2_ktxwe"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vedim"]
 radius = 160.0
 
 [node name="Tree" type="Node2D" groups=["Tower"]]
-script = ExtResource("1_vedim")
+script = ExtResource("1_ay4al")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_k1sas")
+texture = ExtResource("2_ktxwe")
 offset = Vector2(0, -32)
 
 [node name="Range" type="Area2D" parent="."]

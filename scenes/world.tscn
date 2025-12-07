@@ -1,30 +1,27 @@
-[gd_scene load_steps=14 format=4 uid="uid://b5ovgpaj8kxkx"]
+[gd_scene load_steps=17 format=4 uid="uid://b5ovgpaj8kxkx"]
 
-[ext_resource type="Script" uid="uid://csiv6gnelt2xw" path="res://world.gd" id="1_036b0"]
+[ext_resource type="Script" uid="uid://csiv6gnelt2xw" path="res://scripts/world.gd" id="1_036b0"]
 [ext_resource type="Texture2D" uid="uid://kx083ja7rwgv" path="res://assets/Prototype 128-64.png" id="1_f3sb7"]
-[ext_resource type="PackedScene" uid="uid://bl4tx2we6y4rn" path="res://tower.tscn" id="2_fj7yv"]
-[ext_resource type="PackedScene" uid="uid://dpbxakyptvemo" path="res://Box.tscn" id="3_tlwt5"]
-[ext_resource type="PackedScene" uid="uid://c5h5l72v2lsjo" path="res://ball.tscn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://bl4tx2we6y4rn" path="res://scenes/tower.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://dpbxakyptvemo" path="res://scenes/Box.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://c5h5l72v2lsjo" path="res://scenes/ball.tscn" id="4_aqk2v"]
 [ext_resource type="Texture2D" uid="uid://cc06aro2wjmbt" path="res://assets/Overlap.png" id="6_dwbse"]
-[ext_resource type="Script" uid="uid://dcp5rkq1owcfi" path="res://spawner.gd" id="7_ioo17"]
-[ext_resource type="Script" uid="uid://cghni1qa31apc" path="res://camera_2d.gd" id="7_pkg7o"]
-[ext_resource type="PackedScene" uid="uid://vun7o2bt03od" path="res://enemy.tscn" id="8_gbfbk"]
+[ext_resource type="Script" uid="uid://dcp5rkq1owcfi" path="res://scripts/spawner.gd" id="7_ioo17"]
+[ext_resource type="Script" uid="uid://cghni1qa31apc" path="res://scripts/camera_2d.gd" id="7_pkg7o"]
+[ext_resource type="PackedScene" uid="uid://vun7o2bt03od" path="res://scenes/enemy.tscn" id="8_gbfbk"]
+[ext_resource type="PackedScene" uid="uid://bktm4a7umho36" path="res://scenes/enemy2.tscn" id="9_w7kh3"]
+[ext_resource type="Script" uid="uid://b0ewu1qhtoo0" path="res://scenes/hud.gd" id="11_e3hyu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fj7yv"]
 texture = ExtResource("1_f3sb7")
 texture_region_size = Vector2i(128, 64)
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -32, -64, 0, 0, 32, 64, 0)
+0:0/0/custom_data_0 = true
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -32, -64, 0, 0, 32, 64, 0)
 0:1/0 = 0
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -32, -64, 0, 0, 32, 64, 0)
 1:1/0 = 0
-1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -32, -64, 0, 0, 32, 64, 0)
 0:2/0 = 0
-0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -32, -64, 0, 0, 32, 64, 0)
 1:2/0 = 0
-1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -32, -64, 0, 0, 32, 64, 0)
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_tlwt5"]
 scenes/1/scene = ExtResource("2_fj7yv")
@@ -36,8 +33,9 @@ tile_shape = 1
 tile_layout = 5
 tile_size = Vector2i(128, 64)
 uv_clipping = true
-physics_layer_0/collision_layer = 1
 navigation_layer_0/layers = 1
+custom_data_layer_0/name = "Avaible"
+custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_fj7yv")
 sources/2 = SubResource("TileSetScenesCollectionSource_tlwt5")
 
@@ -47,7 +45,10 @@ _data = {
 }
 point_count = 12
 
+[sub_resource type="Theme" id="Theme_w7kh3"]
+
 [node name="World" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_036b0")
 
 [node name="Ground" type="TileMapLayer" parent="."]
@@ -61,26 +62,24 @@ texture = ExtResource("6_dwbse")
 [node name="Foreground" type="TileMapLayer" parent="."]
 z_index = 1
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAMAAEAAgAAAAAAAQAPAAEAAgAAAAAAAgAPAAAAAgAAAAAAAgAQAAAAAgAAAAAAAgAQAAEAAgAAAAAAAgAJAP7/AgAAAAAAAwAKAP7/AgAAAAAAAwAKAP3/AgAAAAAAAwAJAP3/AgAAAAAAAwAPAAQAAgAAAAAAAgANAAEAAgAAAAAAAQAMAAAAAgAAAAAAAQANAAAAAgAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAAMAAEAAgAAAAAAAwAMAAAAAgAAAAAAAQANAAAAAgAAAAAAAwAKAAAAAgAAAAAAAwANAAEAAgAAAAAAAQAKAAEAAgAAAAAAAQAKAP7/AgAAAAAAAQAPAAMAAgAAAAAAAgA=")
 tile_set = SubResource("TileSet_tlwt5")
 occlusion_enabled = false
 collision_visibility_mode = 2
 navigation_enabled = false
 
-[node name="Spawner" type="Path2D" parent="Foreground"]
+[node name="EnemiesSpawner" type="Path2D" parent="."]
+z_index = 1
 y_sort_enabled = true
 curve = SubResource("Curve2D_pkg7o")
 script = ExtResource("7_ioo17")
-enemies_arr = Array[PackedScene]([ExtResource("8_gbfbk")])
-spawn_delay = 30
+enemies_arr = Array[PackedScene]([ExtResource("8_gbfbk"), ExtResource("9_w7kh3")])
 
-[node name="Enemy" parent="Foreground/Spawner" instance=ExtResource("8_gbfbk")]
-position = Vector2(256, 448)
-
-[node name="SpawnTimer" type="Timer" parent="Foreground/Spawner"]
-wait_time = 2.0
+[node name="SpawnTimer" type="Timer" parent="EnemiesSpawner"]
+autostart = true
 
 [node name="Coords" type="Label" parent="."]
+z_index = 10
 offset_right = 72.0
 offset_bottom = 34.0
 text = "(0,0)"
@@ -105,4 +104,85 @@ drag_bottom_margin = 0.8
 editor_draw_drag_margin = true
 script = ExtResource("7_pkg7o")
 
-[connection signal="timeout" from="Foreground/Spawner/SpawnTimer" to="Foreground/Spawner" method="_on_timer_timeout"]
+[node name="UI_CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="UI_CanvasLayer"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_e3hyu")
+
+[node name="Money" type="Label" parent="UI_CanvasLayer/HUD"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -115.42224
+offset_right = 115.42224
+offset_bottom = 106.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" type="Control" parent="UI_CanvasLayer/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="UI_CanvasLayer/HUD/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.60784316)
+
+[node name="Menu" type="ColorRect" parent="UI_CanvasLayer/HUD/PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.0
+offset_top = -250.0
+offset_right = 172.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.6901961, 0.6901961, 0.6901961, 0.7411765)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI_CanvasLayer/HUD/PauseMenu/Menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.0
+offset_top = -230.0
+offset_right = 151.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI_CanvasLayer/HUD/PauseMenu/Menu/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_w7kh3")
+text = "Resume"
+
+[connection signal="spawned_enemy" from="EnemiesSpawner" to="." method="_on_spawner_spawned_enemy"]
+[connection signal="timeout" from="EnemiesSpawner/SpawnTimer" to="EnemiesSpawner" method="_on_timer_timeout"]
+[connection signal="pressed" from="UI_CanvasLayer/HUD/PauseMenu/Menu/VBoxContainer/ResumeButton" to="UI_CanvasLayer/HUD" method="_on_resume_button_pressed"]

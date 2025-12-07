@@ -11,9 +11,11 @@ func process_pause():
 	if is_paused:
 		is_paused = false
 		pause_menu.hide()
+		Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	else:
 		is_paused = true
 		pause_menu.show()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = is_paused
 
 

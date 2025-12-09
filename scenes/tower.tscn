@@ -8,6 +8,7 @@ radius = 160.0
 
 [node name="Tree" type="Node2D" groups=["Tower"]]
 script = ExtResource("1_ay4al")
+icon = ExtResource("2_ktxwe")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_ktxwe")
@@ -20,7 +21,7 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Range"]
 scale = Vector2(2, 1)
 shape = SubResource("CircleShape2D_vedim")
-debug_color = Color(1, 1, 1, 0)
+debug_color = Color(0.69411767, 0.39215687, 0, 0.09803922)
 
 [node name="ShootTimer" type="Timer" parent="."]
 one_shot = true

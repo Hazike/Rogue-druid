@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://c5h5l72v2lsjo"]
+
+[ext_resource type="Script" uid="uid://c4cqeutkucwrh" path="res://scripts/Tower.gd" id="1_cxlvu"]
+[ext_resource type="Texture2D" uid="uid://ckc0gjh87tqnq" path="res://assets/Ball.png" id="2_f7cbr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vedim"]
+radius = 160.0
+
+[node name="Ball" type="Node2D" groups=["Tower"]]
+script = ExtResource("1_cxlvu")
+fire_rate = 1
+damage = 20
+base_price = 25
+icon = ExtResource("2_f7cbr")
+attack_range = 240
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_f7cbr")
+offset = Vector2(0, -32)
+
+[node name="Range" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Range"]
+scale = Vector2(2, 1)
+shape = SubResource("CircleShape2D_vedim")
+debug_color = Color(7.219613e-08, 0.43337512, 0.3316455, 0.09803922)
+
+[node name="ShootTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="Range" to="." method="_on_range_area_entered"]
+[connection signal="area_exited" from="Range" to="." method="_on_range_area_exited"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

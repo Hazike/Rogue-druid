@@ -3,7 +3,7 @@ extends Path2D
 signal spawned_enemy
 
 @export var enemies_arr: Array[PackedScene]
-@export var spawn_delay = 1
+@export var spawn_delay: float = 1
 @export var quantity = 10
 
 @onready var spawn_timer = $SpawnTimer
@@ -11,7 +11,7 @@ signal spawned_enemy
 var count = 0
 
 func _ready() -> void:
-	pass
+	Engine.time_scale = 0.5
 
 func _on_timer_timeout() -> void:
 	if enemies_arr.size() <= 0 or count >= quantity:

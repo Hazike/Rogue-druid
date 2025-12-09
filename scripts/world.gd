@@ -1,7 +1,5 @@
 extends Node2D
 
-var score = 0
-
 enum {
 	BUYING_PHASE,
 	WAVE_PHASE
@@ -34,8 +32,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		match event.button_index:
 			1:
 				if is_placing_tile and avaible_tile:
-					$Foreground.set_cell(coords, 1, Vector2i.ZERO, selected_tile)
-					is_placing_tile = false
+					if ghost_tower.base_price <= $Player.money:
+						$Foreground.set_cell(coords, 1, Vector2i.ZERO, selected_tile)
+						is_placing_tile = false
+						$Player.add_money(-ghost_tower.base_price)
 		
 func update_mouse_pos():
 	coords = ground.local_to_map(get_local_mouse_position())
@@ -73,13 +73,17 @@ func switch_phase(next_phase):
 			$EnemiesSpawner/SpawnTimer.start($EnemiesSpawner.spawn_delay)
 			buyphase_menu.hide()
 
-func _on_start_button_pressed() -> void:
-	switch_phase(WAVE_PHASE)
-
-
-func _on_tower_1_button_pressed() -> void:
+func process_towerbutton(tile_id):
+	if ghost_tower:
+		ghost_tower.free()
 	is_placing_tile = true
-	selected_tile = 1
+	selected_tile = tile_id
 	ghost_tower = ground.tile_set.get_source(1).get_scene_tile_scene(selected_tile).instantiate()
 	ghost_tower.modulate = Color(0.0, 0.0, 0.0, 0.482)
 	add_child(ghost_tower)
+
+func _on_start_button_pressed() -> void:
+	switch_phase(WAVE_PHASE)
+
+func _on_tower_button_pressed(id: int) -> void:
+	process_towerbutton(id)

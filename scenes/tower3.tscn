@@ -1,18 +1,22 @@
-[gd_scene load_steps=4 format=3 uid="uid://c5h5l72v2lsjo"]
+[gd_scene load_steps=4 format=3 uid="uid://dpbxakyptvemo"]
 
-[ext_resource type="Script" uid="uid://c4cqeutkucwrh" path="res://scripts/Tower.gd" id="1_cxlvu"]
-[ext_resource type="Texture2D" uid="uid://ckc0gjh87tqnq" path="res://assets/Ball.png" id="2_f7cbr"]
+[ext_resource type="Texture2D" uid="uid://cy5gir8kxy1ao" path="res://assets/TowerPrototype 64-64.png" id="1_0bkxv"]
+[ext_resource type="Script" uid="uid://c4cqeutkucwrh" path="res://scripts/Tower.gd" id="1_m4aee"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vedim"]
 radius = 160.0
 
-[node name="Ball" type="Node2D" groups=["Tower"]]
-script = ExtResource("1_cxlvu")
+[node name="Tower3" type="Node2D" groups=["Tower"]]
+script = ExtResource("1_m4aee")
 fire_rate = 1
-damage = 20
+damage = 25
+base_price = 50
+icon = ExtResource("1_0bkxv")
+attack_range = 100
+aoe_radius = 40
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_f7cbr")
+texture = ExtResource("1_0bkxv")
 offset = Vector2(0, -32)
 
 [node name="Range" type="Area2D" parent="."]
@@ -22,7 +26,7 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Range"]
 scale = Vector2(2, 1)
 shape = SubResource("CircleShape2D_vedim")
-debug_color = Color(1, 1, 1, 0)
+debug_color = Color(0.99215686, 0.26666668, 1, 0.0627451)
 
 [node name="ShootTimer" type="Timer" parent="."]
 one_shot = true

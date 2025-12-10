@@ -36,6 +36,7 @@ func _unhandled_input(event: InputEvent) -> void:
 						$Foreground.set_cell(coords, 1, Vector2i.ZERO, selected_tile)
 						is_placing_tile = false
 						$Player.add_money(-ghost_tower.base_price)
+						ghost_tower.queue_free()
 		
 func update_mouse_pos():
 	coords = ground.local_to_map(get_local_mouse_position())

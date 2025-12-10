@@ -11,20 +11,21 @@ class_name Tower extends Node2D
 
 var enemies_in_range = []
 var can_shoot = true
-var aoe_collider: Area2D = null
+var aoe_collider: ShapeCast2D = null
 
 func _ready() -> void:
 	$Range/CollisionShape2D.shape.radius = attack_range
 	if aoe_radius > 0:
-		aoe_collider = Area2D.new() as Area2D
+		aoe_collider = ShapeCast2D.new()
+		aoe_collider.shape = CircleShape2D.new()
+		aoe_collider.shape.radius = aoe_radius
+		aoe_collider.scale = Vector2(2, 1)
 		aoe_collider.collision_mask = 4
-		aoe_collider.collision_layer = 2
+		aoe_collider.collide_with_areas = true
+		aoe_collider.collide_with_bodies = false
+		aoe_collider.target_position = Vector2(0, 0)
 		add_child(aoe_collider)
-		var aoe_shape = CollisionShape2D.new() as CollisionShape2D
-		aoe_shape.shape = CircleShape2D.new()
-		aoe_shape.shape.radius = aoe_radius
-		aoe_shape.scale = Vector2(2, 1)
-		aoe_collider.add_child(aoe_shape)
+		
 
 func _physics_process(_delta: float) -> void:
 	shoot()
@@ -35,11 +36,14 @@ func shoot():
 		can_shoot = false
 		shoot_timer.start(1.0/fire_rate)
 		if aoe_collider:
+			aoe_collider.enabled = true
 			aoe_collider.global_position = enemies_in_range.front().global_position
-			var enemies_in_aoe_range = aoe_collider.get_overlapping_areas()
-			for enemy in enemies_in_aoe_range:				
-				if enemy.is_in_group("Enemies"):
-					enemy.get_parent().get_damaged(damage)
+			aoe_collider.force_shapecast_update()
+			for i in range(aoe_collider.get_collision_count()):
+				var collider = aoe_collider.get_collider(i)
+				if collider.is_in_group("Enemies"):
+					collider.get_parent().get_damaged(damage)
+			aoe_collider.enabled = false
 
 func _on_range_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemies"):

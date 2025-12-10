@@ -1,0 +1,27 @@
+extends Node
+
+enum ATTACK_TYPE {
+	PHYSICAL,
+	MAGIC
+}
+
+enum DEFENSE_TYPE {
+	LIGHT,
+	MEDIUM,
+	HIGH
+}
+
+var damage_table: Dictionary = {
+	DEFENSE_TYPE.LIGHT : {
+		ATTACK_TYPE.PHYSICAL : 1.2,
+		ATTACK_TYPE.MAGIC : 0.6
+	},
+	DEFENSE_TYPE.MEDIUM : {
+		ATTACK_TYPE.PHYSICAL : 1.0,
+		ATTACK_TYPE.MAGIC : 1.0
+	},
+	DEFENSE_TYPE.HIGH : {
+		ATTACK_TYPE.PHYSICAL : 0.6,
+		ATTACK_TYPE.MAGIC : 1.2
+	}	
+}

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://b5ovgpaj8kxkx"]
+[gd_scene load_steps=24 format=4 uid="uid://b5ovgpaj8kxkx"]
 
 [ext_resource type="Script" uid="uid://csiv6gnelt2xw" path="res://scripts/world.gd" id="1_036b0"]
 [ext_resource type="Texture2D" uid="uid://kx083ja7rwgv" path="res://assets/Prototype 128-64.png" id="1_f3sb7"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://vun7o2bt03od" path="res://scenes/enemy.tscn" id="8_gbfbk"]
 [ext_resource type="PackedScene" uid="uid://bktm4a7umho36" path="res://scenes/enemy2.tscn" id="9_w7kh3"]
 [ext_resource type="Script" uid="uid://b0ewu1qhtoo0" path="res://scenes/hud.gd" id="11_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://duy216be7p1vl" path="res://scenes/enemy3.tscn" id="11_xo05s"]
 [ext_resource type="Script" uid="uid://dldp1kn5pqrjf" path="res://scenes/money_label.gd" id="13_xo05s"]
 [ext_resource type="Script" uid="uid://ct5rs1vw7w5rk" path="res://scenes/player.gd" id="14_o8fc1"]
 [ext_resource type="Script" uid="uid://12vr7gq6g1u5" path="res://scenes/tower_button.gd" id="15_dss4m"]
@@ -30,11 +31,8 @@ texture_region_size = Vector2i(128, 64)
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_tlwt5"]
 resource_name = "Towers"
 scenes/1/scene = ExtResource("2_fj7yv")
-scenes/1/display_placeholder = ExtResource("2_fj7yv")
 scenes/2/scene = ExtResource("4_aqk2v")
-scenes/2/display_placeholder = ExtResource("4_aqk2v")
 scenes/3/scene = ExtResource("3_tlwt5")
-scenes/3/display_placeholder = ExtResource("3_tlwt5")
 
 [sub_resource type="TileSet" id="TileSet_tlwt5"]
 tile_shape = 1
@@ -90,12 +88,11 @@ z_index = 1
 y_sort_enabled = true
 curve = SubResource("Curve2D_pkg7o")
 script = ExtResource("7_ioo17")
-enemies_arr = Array[PackedScene]([ExtResource("8_gbfbk"), ExtResource("9_w7kh3")])
-spawn_delay = 0.1
+enemies_arr = Array[PackedScene]([ExtResource("8_gbfbk"), ExtResource("9_w7kh3"), ExtResource("11_xo05s")])
 quantity = 40
 
 [node name="SpawnTimer" type="Timer" parent="EnemiesSpawner"]
-wait_time = 0.1
+one_shot = true
 
 [node name="Coords" type="Label" parent="."]
 z_index = 10

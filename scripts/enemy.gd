@@ -5,6 +5,7 @@ signal died
 @export var speed = 100
 @export var health = 100
 @export var value = 10
+@export var defense_type: Types.DEFENSE_TYPE = Types.DEFENSE_TYPE.MEDIUM
 
 @onready var health_bar = $HealthBar as ProgressBar
 
@@ -15,9 +16,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	progress += speed * delta
 
-func get_damaged(damage):
-	health -= damage
+func get_damaged(damage, type):
+	var health_before = health
+	health -= damage * Types.damage_table[defense_type][type]
 	health_bar.value = health
+	print("Health: %s Health After: %s Damage: %s Damage Type: %s Defense Type: %s" %[health_before, health, damage, type, defense_type])
 	if health <= 0:
 		die()
 

@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Rogue Druid"
-run/main_scene="uid://b2wbcrby8q0pc"
+run/main_scene="uid://b5ovgpaj8kxkx"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="uid://ckc0gjh87tqnq"
+
+[autoload]
+
+Types="*res://types.gd"
 
 [display]
 

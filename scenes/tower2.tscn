@@ -13,6 +13,7 @@ damage = 20
 base_price = 25
 icon = ExtResource("2_f7cbr")
 attack_range = 240
+type = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_f7cbr")

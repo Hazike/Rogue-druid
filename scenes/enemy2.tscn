@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://bktm4a7umho36"]
 
 [ext_resource type="Script" uid="uid://piwcjnja83v4" path="res://scripts/enemy.gd" id="1_3neu4"]
-[ext_resource type="Texture2D" uid="uid://d3fxiu0kvo4pw" path="res://assets/Enemy.png" id="2_mhmjl"]
+[ext_resource type="Texture2D" uid="uid://cd8uot1tkn1io" path="res://assets/Enemies.png" id="2_3neu4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qi2p4"]
 size = Vector2(32, 72)
@@ -37,9 +37,11 @@ position = Vector2(0, -28)
 shape = SubResource("RectangleShape2D_qi2p4")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0, 1, 0, 1)
-texture = ExtResource("2_mhmjl")
+texture = ExtResource("2_3neu4")
 offset = Vector2(0, -32)
+hframes = 3
+vframes = 2
+frame = 1
 
 [node name="HealthBar" type="ProgressBar" parent="."]
 offset_left = -32.0
@@ -50,3 +52,4 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/background = SubResource("StyleBoxFlat_4gyqm")
 theme_override_styles/fill = SubResource("StyleBoxFlat_qi2p4")
 show_percentage = false
+metadata/_edit_use_anchors_ = true

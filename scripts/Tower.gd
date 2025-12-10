@@ -6,6 +6,7 @@ class_name Tower extends Node2D
 @export var icon: CompressedTexture2D
 @export var attack_range: int = 160
 @export var aoe_radius: int = 0
+@export var type: Types.ATTACK_TYPE = Types.ATTACK_TYPE.PHYSICAL
 
 @onready var shoot_timer = $ShootTimer
 
@@ -14,6 +15,7 @@ var can_shoot = true
 var aoe_collider: ShapeCast2D = null
 
 func _ready() -> void:
+	can_shoot = true
 	$Range/CollisionShape2D.shape.radius = attack_range
 	if aoe_radius > 0:
 		aoe_collider = ShapeCast2D.new()
@@ -32,8 +34,8 @@ func _physics_process(_delta: float) -> void:
 
 func shoot():
 	if enemies_in_range.size() > 0 and can_shoot:
-		enemies_in_range.front().get_damaged(damage)
 		can_shoot = false
+		enemies_in_range.front().get_damaged(damage, type)
 		shoot_timer.start(1.0/fire_rate)
 		if aoe_collider:
 			aoe_collider.enabled = true
@@ -42,7 +44,7 @@ func shoot():
 			for i in range(aoe_collider.get_collision_count()):
 				var collider = aoe_collider.get_collider(i)
 				if collider.is_in_group("Enemies"):
-					collider.get_parent().get_damaged(damage)
+					collider.get_parent().get_damaged(damage, type)
 			aoe_collider.enabled = false
 
 func _on_range_area_entered(area: Area2D) -> void:

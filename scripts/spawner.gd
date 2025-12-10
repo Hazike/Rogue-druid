@@ -11,7 +11,7 @@ signal spawned_enemy
 var count = 0
 
 func _ready() -> void:
-	Engine.time_scale = 0.5
+	pass
 
 func _on_timer_timeout() -> void:
 	if enemies_arr.size() <= 0 or count >= quantity:
@@ -21,3 +21,4 @@ func _on_timer_timeout() -> void:
 	add_child(enemy)
 	spawned_enemy.emit(enemy)
 	count += 1
+	spawn_timer.start(randf_range(spawn_delay - spawn_delay * 0.2, spawn_delay))

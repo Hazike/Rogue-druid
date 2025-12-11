@@ -15,6 +15,9 @@ func _ready() -> void:
 	
 func _physics_process(delta: float) -> void:
 	progress += speed * delta
+	if progress_ratio >= 0.99:
+		value = -value
+		die()
 
 func get_damaged(damage, type):
 	var health_before = health

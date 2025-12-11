@@ -34,34 +34,32 @@ func _unhandled_input(event: InputEvent) -> void:
 				if is_placing_tile and avaible_tile:
 					if ghost_tower.base_price <= $Player.money:
 						$Foreground.set_cell(coords, 1, Vector2i.ZERO, selected_tile)
+						used_tiles = $Foreground.get_used_cells()
 						is_placing_tile = false
 						$Player.add_money(-ghost_tower.base_price)
 						ghost_tower.queue_free()
 		
 func update_mouse_pos():
 	coords = ground.local_to_map(get_local_mouse_position())
-	var cell_tile_data = ground.get_cell_tile_data(coords)
-	if cell_tile_data == null:
-		overlap_tile.hide()
-		return
+	avaible_tile = check_tile_availability(coords)
 	if is_placing_tile:
-		avaible_tile = true
+		var local_coords = ground.map_to_local(coords)
 		overlap_tile.show()
-		overlap_tile.position = ground.map_to_local(coords)
+		overlap_tile.position = local_coords
 		overlap_tile.modulate = Color(0.0, 0.0, 0.0, 1.0)
 		
-		coords_label.position = ground.map_to_local(coords)
+		coords_label.position = local_coords
 		coords_label.text = "(%s, %s)" %[coords.x, coords.y]
 		coords_label.text += "\nGround -> Tile Source ID: %s, Tile ID: %s" %[ground.get_cell_source_id(coords), ground.get_cell_atlas_coords(coords)]
-		ghost_tower.position = ground.map_to_local(coords)
+		ghost_tower.position = local_coords
 		
 		ghost_tower.show()
 		
+		if not avaible_tile:
+			overlap_tile.modulate = Color(1.0, 0.0, 0.0, 1.0)
+		
 		if used_tiles.has(coords):
 			ghost_tower.hide()
-			avaible_tile = false
-			overlap_tile.modulate = Color(1.0, 0.0, 0.0, 1.0)
-			coords_label.text += "\nForeground -> Tile Source ID: %s, Tile ID: %s" %[$Foreground.get_cell_source_id(coords), $Foreground.get_cell_alternative_tile(coords)]
 	else:
 		coords_label.hide()
 		overlap_tile.hide()
@@ -82,6 +80,13 @@ func process_towerbutton(tile_id):
 	ghost_tower = ground.tile_set.get_source(1).get_scene_tile_scene(selected_tile).instantiate()
 	ghost_tower.modulate = Color(0.0, 0.0, 0.0, 0.482)
 	add_child(ghost_tower)
+	
+func check_tile_availability(_coords):
+	if not ground.get_cell_tile_data(_coords).get_custom_data("Avaible"):
+		return false
+	if used_tiles.has(_coords):
+		return false
+	return true
 
 func _on_start_button_pressed() -> void:
 	switch_phase(WAVE_PHASE)

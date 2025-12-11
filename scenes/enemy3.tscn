@@ -37,7 +37,6 @@ position = Vector2(0, -28)
 shape = SubResource("RectangleShape2D_qi2p4")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.885, 0.885)
 texture = ExtResource("2_qupug")
 offset = Vector2(0, -32)
 hframes = 3

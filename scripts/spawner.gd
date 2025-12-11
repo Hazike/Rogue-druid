@@ -11,6 +11,7 @@ var current_wave: Wave
 @onready var spawn_timer = $SpawnTimer
 
 var count = 0
+var enemies_left = 0
 
 func _ready() -> void:
 	pass
@@ -32,10 +33,13 @@ func start_next_wave():
 	current_wave = waves.pop_front()
 	if not current_wave:
 		return
+	count = 0
+	enemies_left = current_wave.quantity
 	current_wave.get_total_weight()
 	spawn_timer.start(spawn_delay)
 
 func _on_enemy_died(_value):
-	count -= 1
-	if count <= 0:
+	enemies_left -= 1
+	print("Enemies left: %s" %enemies_left)
+	if enemies_left <= 0:
 		ended_wave.emit()

@@ -1,19 +1,19 @@
 [gd_scene load_steps=4 format=3 uid="uid://dpbxakyptvemo"]
 
 [ext_resource type="Texture2D" uid="uid://cy5gir8kxy1ao" path="res://assets/TowerPrototype 64-64.png" id="1_0bkxv"]
-[ext_resource type="Script" uid="uid://c4cqeutkucwrh" path="res://scripts/Tower.gd" id="1_m4aee"]
+[ext_resource type="Script" uid="uid://ctrcedobkeo64" path="res://scripts/aoe_tower.gd" id="1_m4aee"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vedim"]
 radius = 160.0
 
 [node name="Tower3" type="Node2D" groups=["Tower"]]
 script = ExtResource("1_m4aee")
+aoe_radius = 30
 fire_rate = 1
-damage = 25
+damage = 50
 base_price = 50
 icon = ExtResource("1_0bkxv")
-attack_range = 100
-aoe_radius = 15
+attack_range = 200
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_0bkxv")

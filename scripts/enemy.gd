@@ -1,4 +1,4 @@
-extends PathFollow2D
+class_name Enemy extends PathFollow2D
 
 signal died
 

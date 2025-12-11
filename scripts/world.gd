@@ -70,7 +70,7 @@ func switch_phase(next_phase):
 		BUYING_PHASE:
 			buyphase_menu.show()
 		WAVE_PHASE:
-			$EnemiesSpawner/SpawnTimer.start($EnemiesSpawner.spawn_delay)
+			$EnemiesSpawner.start_next_wave()
 			buyphase_menu.hide()
 
 func process_towerbutton(tile_id):
@@ -97,3 +97,6 @@ func _on_start_button_pressed() -> void:
 
 func _on_tower_button_pressed(id: int) -> void:
 	process_towerbutton(id)
+
+func _on_enemies_spawner_ended_wave() -> void:
+	switch_phase(BUYING_PHASE)

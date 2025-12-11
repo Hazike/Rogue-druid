@@ -270,6 +270,7 @@ text = "Resume"
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower1Button" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower2Button" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower3Button" method="_on_player_money_changed"]
+[connection signal="ended_wave" from="EnemiesSpawner" to="." method="_on_enemies_spawner_ended_wave"]
 [connection signal="spawned_enemy" from="EnemiesSpawner" to="Player" method="_on_enemies_spawner_spawned_enemy"]
 [connection signal="timeout" from="EnemiesSpawner/SpawnTimer" to="EnemiesSpawner" method="_on_timer_timeout"]
 [connection signal="pressed" from="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower1Button" to="." method="_on_tower_button_pressed" binds= [1]]

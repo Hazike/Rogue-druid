@@ -10,3 +10,5 @@ func _ready() -> void:
 func _on_player_money_changed(money) -> void:
 	if money < tower_scene.base_price:
 		disabled = true
+	else:
+		disabled = false

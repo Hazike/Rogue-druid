@@ -48,6 +48,7 @@ func update_mouse_pos():
 		overlap_tile.position = local_coords
 		overlap_tile.modulate = Color(0.0, 0.0, 0.0, 1.0)
 		
+		coords_label.show()
 		coords_label.position = local_coords
 		coords_label.text = "(%s, %s)" %[coords.x, coords.y]
 		coords_label.text += "\nGround -> Tile Source ID: %s, Tile ID: %s" %[ground.get_cell_source_id(coords), ground.get_cell_atlas_coords(coords)]
@@ -82,7 +83,10 @@ func process_towerbutton(tile_id):
 	add_child(ghost_tower)
 	
 func check_tile_availability(_coords):
-	if not ground.get_cell_tile_data(_coords).get_custom_data("Avaible"):
+	var tile_data = ground.get_cell_tile_data(coords)
+	if not tile_data:
+		return false
+	if not tile_data.get_custom_data("Avaible"):
 		return false
 	if used_tiles.has(_coords):
 		return false

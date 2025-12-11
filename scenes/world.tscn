@@ -89,7 +89,7 @@ y_sort_enabled = true
 curve = SubResource("Curve2D_pkg7o")
 script = ExtResource("7_ioo17")
 enemies_arr = Array[PackedScene]([ExtResource("8_gbfbk"), ExtResource("9_w7kh3"), ExtResource("11_xo05s")])
-quantity = 40
+quantity = 30
 
 [node name="SpawnTimer" type="Timer" parent="EnemiesSpawner"]
 one_shot = true
@@ -270,6 +270,7 @@ text = "Start"
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/MoneyLabel" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower1Button" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower2Button" method="_on_player_money_changed"]
+[connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower3Button" method="_on_player_money_changed"]
 [connection signal="spawned_enemy" from="EnemiesSpawner" to="Player" method="_on_enemies_spawner_spawned_enemy"]
 [connection signal="timeout" from="EnemiesSpawner/SpawnTimer" to="EnemiesSpawner" method="_on_timer_timeout"]
 [connection signal="pressed" from="UI_CanvasLayer/HUD/PauseMenu/Menu/VBoxContainer/ResumeButton" to="UI_CanvasLayer/HUD" method="_on_resume_button_pressed"]

@@ -5,6 +5,7 @@ signal spawned_enemy
 @export var enemies_arr: Array[PackedScene]
 @export var spawn_delay: float = 1
 @export var quantity = 10
+@export var waves: Array[Wave]
 
 @onready var spawn_timer = $SpawnTimer
 

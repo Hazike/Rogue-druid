@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Wave" load_steps=4 format=3 uid="uid://6832bgijf0dg"]
+
+[ext_resource type="Script" uid="uid://cju1jw7jf6r7w" path="res://scripts/wave.gd" id="1_6frkv"]
+[ext_resource type="PackedScene" uid="uid://vun7o2bt03od" path="res://scenes/enemy.tscn" id="1_lnpxj"]
+[ext_resource type="PackedScene" uid="uid://bktm4a7umho36" path="res://scenes/enemy2.tscn" id="2_rmpvp"]
+
+[resource]
+script = ExtResource("1_6frkv")
+quantity = 15
+enemies = Dictionary[PackedScene, float]({
+ExtResource("1_lnpxj"): 1.0,
+ExtResource("2_rmpvp"): 1.0
+})
+metadata/_custom_type_script = "uid://cju1jw7jf6r7w"

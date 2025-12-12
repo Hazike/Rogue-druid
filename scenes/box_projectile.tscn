@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://dbxf4rptm81ao"]
+
+[ext_resource type="PackedScene" uid="uid://1bjix33iair0" path="res://scenes/oak_projectile.tscn" id="1_xt8x2"]
+[ext_resource type="Script" uid="uid://bio878tmjak2h" path="res://scripts/aoe_projectile.gd" id="2_ag34i"]
+
+[sub_resource type="Gradient" id="Gradient_iu3l3"]
+offsets = PackedFloat32Array(0, 0.989011)
+colors = PackedColorArray(0.47039998, 0.5628, 0.84, 1, 1, 0.99733335, 0.84000003, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2uj72"]
+gradient = SubResource("Gradient_iu3l3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ag34i"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(20, 10, 1)
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+gravity = Vector3(0, 150, 0)
+scale_min = 0.59999996
+color_initial_ramp = SubResource("GradientTexture1D_2uj72")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ag34i"]
+
+[node name="BoxProjectile" instance=ExtResource("1_xt8x2")]
+modulate = Color(1, 0, 0.9833331, 1)
+scale = Vector2(3, 3)
+script = ExtResource("2_ag34i")
+
+[node name="GPUParticles2D" parent="." index="0"]
+process_material = SubResource("ParticleProcessMaterial_ag34i")
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." index="1"]
+scale = Vector2(2, 1)
+enabled = false
+shape = SubResource("CircleShape2D_ag34i")
+target_position = Vector2(0, 0)
+collision_mask = 4
+collide_with_areas = true
+collide_with_bodies = false

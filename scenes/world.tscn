@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://b5ovgpaj8kxkx"]
+[gd_scene load_steps=26 format=4 uid="uid://b5ovgpaj8kxkx"]
 
 [ext_resource type="Script" uid="uid://csiv6gnelt2xw" path="res://scripts/world.gd" id="1_036b0"]
 [ext_resource type="Texture2D" uid="uid://kx083ja7rwgv" path="res://assets/Prototype 128-64.png" id="1_f3sb7"]
@@ -12,9 +12,11 @@
 [ext_resource type="Resource" uid="uid://dndg1mdx0kbhu" path="res://wave1.tres" id="10_dss4m"]
 [ext_resource type="Resource" uid="uid://6832bgijf0dg" path="res://wave2.tres" id="11_7t5mc"]
 [ext_resource type="Script" uid="uid://b0ewu1qhtoo0" path="res://scripts/hud.gd" id="11_e3hyu"]
+[ext_resource type="Resource" uid="uid://cofuac5bb7of0" path="res://wave3.tres" id="12_7t5mc"]
 [ext_resource type="Script" uid="uid://dldp1kn5pqrjf" path="res://scripts/money_label.gd" id="13_xo05s"]
 [ext_resource type="Script" uid="uid://ct5rs1vw7w5rk" path="res://scripts/player.gd" id="14_o8fc1"]
 [ext_resource type="Script" uid="uid://12vr7gq6g1u5" path="res://scripts/tower_button.gd" id="15_dss4m"]
+[ext_resource type="Script" uid="uid://m4f5rcocirwt" path="res://scenes/game_speed_button.gd" id="16_dss4m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fj7yv"]
 resource_name = "Ground Tiles"
@@ -88,7 +90,7 @@ z_index = 1
 y_sort_enabled = true
 curve = SubResource("Curve2D_pkg7o")
 script = ExtResource("7_ioo17")
-waves = Array[ExtResource("9_xo05s")]([ExtResource("10_dss4m"), ExtResource("11_7t5mc")])
+waves = Array[ExtResource("9_xo05s")]([ExtResource("10_dss4m"), ExtResource("11_7t5mc"), ExtResource("12_7t5mc")])
 
 [node name="SpawnTimer" type="Timer" parent="EnemiesSpawner"]
 one_shot = true
@@ -266,6 +268,33 @@ layout_mode = 2
 theme = SubResource("Theme_w7kh3")
 text = "Resume"
 
+[node name="GameSpeedButtons" type="Control" parent="UI_CanvasLayer/HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -447.0
+offset_top = 47.0
+offset_bottom = 124.0
+grow_horizontal = 0
+
+[node name="Button" type="Button" parent="UI_CanvasLayer/HUD/GameSpeedButtons"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+text = "0.5x"
+script = ExtResource("16_dss4m")
+ratio = 0.5
+
+[node name="Button2" type="Button" parent="UI_CanvasLayer/HUD/GameSpeedButtons"]
+layout_mode = 0
+offset_left = 66.0
+offset_right = 106.0
+offset_bottom = 40.0
+text = "2x"
+script = ExtResource("16_dss4m")
+ratio = 2.0
+
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/MoneyLabel" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower1Button" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower2Button" method="_on_player_money_changed"]
@@ -278,3 +307,5 @@ text = "Resume"
 [connection signal="pressed" from="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower3Button" to="." method="_on_tower_button_pressed" binds= [3]]
 [connection signal="pressed" from="UI_CanvasLayer/HUD/BuyPhaseMenu/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="UI_CanvasLayer/HUD/PauseMenu/Menu/VBoxContainer/ResumeButton" to="UI_CanvasLayer/HUD" method="_on_resume_button_pressed"]
+[connection signal="button_down" from="UI_CanvasLayer/HUD/GameSpeedButtons/Button" to="UI_CanvasLayer/HUD/GameSpeedButtons/Button" method="_on_button_down"]
+[connection signal="button_down" from="UI_CanvasLayer/HUD/GameSpeedButtons/Button2" to="UI_CanvasLayer/HUD/GameSpeedButtons/Button2" method="_on_button_down"]

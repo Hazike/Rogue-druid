@@ -40,6 +40,5 @@ func start_next_wave():
 
 func _on_enemy_died(_value):
 	enemies_left -= 1
-	print("Enemies left: %s" %enemies_left)
 	if enemies_left <= 0:
 		ended_wave.emit()

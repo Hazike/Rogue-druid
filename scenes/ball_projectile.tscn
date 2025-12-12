@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d4noc3cn74w7n"]
+
+[ext_resource type="PackedScene" uid="uid://1bjix33iair0" path="res://scenes/oak_projectile.tscn" id="1_meyql"]
+
+[node name="BallProjectile" instance=ExtResource("1_meyql")]
+modulate = Color(0, 0.48963058, 0.812407, 1)

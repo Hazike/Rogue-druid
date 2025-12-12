@@ -6,6 +6,7 @@ class_name Tower extends Node2D
 @export var icon: CompressedTexture2D
 @export var attack_range: int = 160
 @export var type: Types.ATTACK_TYPE = Types.ATTACK_TYPE.PHYSICAL
+@export var projectile_scene: PackedScene
 
 @onready var shoot_timer = $ShootTimer
 
@@ -22,7 +23,9 @@ func _physics_process(_delta: float) -> void:
 func shoot():
 	if enemies_in_range.size() > 0 and can_shoot:
 		can_shoot = false
-		enemies_in_range.front().get_damaged(damage, type)
+		var projectile = projectile_scene.instantiate() as Projectile
+		projectile.set_stats(enemies_in_range.front(), 500, damage, type)
+		add_child(projectile)
 		shoot_timer.start(1.0/fire_rate)
 
 func _on_range_area_entered(area: Area2D) -> void:

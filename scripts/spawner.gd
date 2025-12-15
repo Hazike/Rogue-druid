@@ -27,18 +27,28 @@ func _on_timer_timeout() -> void:
 	enemy.died.connect(_on_enemy_died)
 	spawned_enemy.emit(enemy)
 	count +=1
-	spawn_timer.start(spawn_delay)
+	spawn_timer.start(maxf(10.0 / current_wave.quantity, 0.067))
 	
 func start_next_wave():
 	current_wave = waves.pop_front()
+	if waves.size() == 0:
+		create_new_wave(current_wave)
+	print("Wave size: %s" %current_wave.quantity)
 	if not current_wave:
 		return
 	count = 0
 	enemies_left = current_wave.quantity
 	current_wave.get_total_weight()
-	spawn_timer.start(spawn_delay)
+	_on_timer_timeout()
 
 func _on_enemy_died(_value):
 	enemies_left -= 1
 	if enemies_left <= 0:
 		ended_wave.emit()
+
+func create_new_wave(base_wave: Wave):
+	var new_wave: Wave = Wave.new()
+	new_wave.quantity = roundi(base_wave.quantity * 1.1 + 1)
+	new_wave.enemies = base_wave.enemies
+	new_wave.get_total_weight()
+	waves.append(new_wave)

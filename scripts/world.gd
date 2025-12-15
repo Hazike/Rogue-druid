@@ -21,6 +21,7 @@ var ghost_tower
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	test_random()
 	phase = BUYING_PHASE
 
 func _input(event: InputEvent) -> void:
@@ -100,3 +101,15 @@ func _on_tower_button_pressed(id: int) -> void:
 
 func _on_enemies_spawner_ended_wave() -> void:
 	switch_phase(BUYING_PHASE)
+
+func test_random():
+	var rng = RandomNumberGenerator.new()
+	rng.randomize()
+	var seed_string = String.num_uint64(rng.seed, 36, true)
+	print("Seed: %s" %seed_string)
+	print("Seed: %s" %rng.seed)
+	print("Randf: %s" %rng.randf())
+	print("State: %s" %rng.state)
+	print("Randf: %s" %rng.randf())
+	print("State: %s" %rng.state)
+	

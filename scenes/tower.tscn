@@ -10,6 +10,9 @@ radius = 160.0
 
 [node name="Tree" type="Node2D" groups=["Tower"]]
 script = ExtResource("1_ay4al")
+fire_rate = 1.0
+damage = 3
+base_price = 25
 icon = ExtResource("2_ay4al")
 projectile_scene = ExtResource("3_ktxwe")
 

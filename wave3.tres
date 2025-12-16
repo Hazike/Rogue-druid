@@ -8,7 +8,7 @@
 
 [resource]
 script = ExtResource("3_cas2v")
-quantity = 30
+quantity = 20
 enemies = Dictionary[PackedScene, float]({
 ExtResource("1_3oe4v"): 1.0,
 ExtResource("2_cas2v"): 1.0,

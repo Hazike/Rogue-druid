@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=4 uid="uid://b5ovgpaj8kxkx"]
+[gd_scene load_steps=27 format=4 uid="uid://b5ovgpaj8kxkx"]
 
 [ext_resource type="Script" uid="uid://csiv6gnelt2xw" path="res://scripts/world.gd" id="1_036b0"]
 [ext_resource type="Texture2D" uid="uid://kx083ja7rwgv" path="res://assets/Prototype 128-64.png" id="1_f3sb7"]
@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://ct5rs1vw7w5rk" path="res://scripts/player.gd" id="14_o8fc1"]
 [ext_resource type="Script" uid="uid://12vr7gq6g1u5" path="res://scripts/tower_button.gd" id="15_dss4m"]
 [ext_resource type="Script" uid="uid://m4f5rcocirwt" path="res://scenes/game_speed_button.gd" id="16_dss4m"]
+[ext_resource type="Script" uid="uid://d4i5jqj0vles3" path="res://scenes/stats.gd" id="18_lakw3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fj7yv"]
 resource_name = "Ground Tiles"
@@ -297,6 +298,20 @@ offset_bottom = 40.0
 text = "2x"
 script = ExtResource("16_dss4m")
 ratio = 2.0
+
+[node name="Stats" type="VBoxContainer" parent="UI_CanvasLayer/HUD"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("18_lakw3")
+
+[node name="FpsLabel" type="Label" parent="UI_CanvasLayer/HUD/Stats"]
+layout_mode = 2
+text = "FPS: "
+
+[node name="TickrateLabel" type="Label" parent="UI_CanvasLayer/HUD/Stats"]
+layout_mode = 2
+text = "Tickrate:"
 
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/MoneyLabel" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI_CanvasLayer/HUD/BuyPhaseMenu/ButtonContainer/Tower1Button" method="_on_player_money_changed"]

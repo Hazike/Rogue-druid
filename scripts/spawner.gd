@@ -27,7 +27,7 @@ func _on_timer_timeout() -> void:
 	enemy.died.connect(_on_enemy_died)
 	spawned_enemy.emit(enemy)
 	count +=1
-	spawn_timer.start(maxf(10.0 / current_wave.quantity, 0.067))
+	spawn_timer.start(maxf(10.0 / current_wave.quantity, 0.5))
 	
 func start_next_wave():
 	current_wave = waves.pop_front()

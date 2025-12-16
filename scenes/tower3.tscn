@@ -11,11 +11,11 @@ radius = 160.0
 [node name="Tower3" type="Node2D" groups=["Tower"]]
 script = ExtResource("1_m4aee")
 aoe_radius = 10
-fire_rate = 1
-damage = 50
+fire_rate = 0.2
+damage = 10
 base_price = 50
 icon = ExtResource("1_0bkxv")
-attack_range = 200
+attack_range = 120
 projectile_scene = ExtResource("3_djn6s")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

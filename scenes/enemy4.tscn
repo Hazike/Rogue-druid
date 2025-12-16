@@ -5,6 +5,8 @@
 
 [node name="Enemy" instance=ExtResource("1_stnob")]
 script = ExtResource("2_cq41y")
+health = 30
+value = 4
 defense_type = 2
 
 [node name="Sprite2D" parent="." index="1"]

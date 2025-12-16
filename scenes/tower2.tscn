@@ -10,11 +10,11 @@ radius = 160.0
 
 [node name="Ball" type="Node2D" groups=["Tower"]]
 script = ExtResource("1_cxlvu")
-fire_rate = 1
-damage = 20
-base_price = 25
+fire_rate = 0.5
+damage = 8
+base_price = 35
 icon = ExtResource("2_soieh")
-attack_range = 240
+attack_range = 200
 type = 1
 projectile_scene = ExtResource("3_31gj7")
 

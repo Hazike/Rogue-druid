@@ -26,8 +26,8 @@ border_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
 rotates = false
 script = ExtResource("1_3neu4")
 speed = 150
-health = 60
-value = 5
+health = 15
+value = 2
 
 [node name="Area2D" type="Area2D" parent="." groups=["Enemies"]]
 collision_layer = 4

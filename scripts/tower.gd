@@ -1,6 +1,6 @@
 class_name Tower extends Node2D
 
-@export var fire_rate = 2
+@export var fire_rate: float = 2.0
 @export var damage = 5
 @export var base_price = 20
 @export var icon: CompressedTexture2D

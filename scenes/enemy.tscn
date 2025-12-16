@@ -25,6 +25,8 @@ border_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
 [node name="Enemy" type="PathFollow2D" groups=["Enemies"]]
 rotates = false
 script = ExtResource("1_4gyqm")
+health = 10
+value = 1
 defense_type = 0
 
 [node name="Area2D" type="Area2D" parent="." groups=["Enemies"]]

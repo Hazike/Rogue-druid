@@ -1,14 +1,13 @@
 class_name TowerButton extends Button
 
 @export var tower: PackedScene
-var tower_scene
+var price: int
 
 func _ready() -> void:
-	tower_scene = tower.instantiate()
-	icon = tower_scene.icon
+	var tower_instance := tower.instantiate() as Tower
+	icon = tower_instance.icon
+	price = tower_instance.base_price
+	tower_instance.free()
 
 func _on_player_money_changed(money) -> void:
-	if money < tower_scene.base_price:
-		disabled = true
-	else:
-		disabled = false
+	disabled = money < price

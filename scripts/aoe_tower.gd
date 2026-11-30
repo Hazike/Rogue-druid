@@ -2,9 +2,6 @@ extends Tower
 
 @export var aoe_radius: int = 0
 
-func _ready() -> void:
-	pass
-
 func shoot():
 	if enemies_in_range.size() > 0 and can_shoot:
 		can_shoot = false

@@ -9,6 +9,8 @@ signal died
 
 @onready var health_bar = $HealthBar as ProgressBar
 
+var is_dead = false
+
 func _ready() -> void:
 	health_bar.max_value = health
 	health_bar.value = health
@@ -28,5 +30,8 @@ func get_damaged(damage, type):
 		die()
 
 func die():
+	if is_dead:
+		return
+	is_dead = true
 	died.emit(value)
 	queue_free()

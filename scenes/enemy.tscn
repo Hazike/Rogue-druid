@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://vun7o2bt03od"]
+[gd_scene format=3 uid="uid://vun7o2bt03od"]
 
 [ext_resource type="Script" uid="uid://piwcjnja83v4" path="res://scripts/enemy.gd" id="1_4gyqm"]
 [ext_resource type="Texture2D" uid="uid://cd8uot1tkn1io" path="res://assets/Enemies.png" id="2_md0e3"]
@@ -22,27 +22,27 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
 
-[node name="Enemy" type="PathFollow2D" groups=["Enemies"]]
+[node name="Enemy" type="PathFollow2D" unique_id=331035158 groups=["Enemies"]]
 rotates = false
 script = ExtResource("1_4gyqm")
 health = 10
 value = 1
 defense_type = 0
 
-[node name="Area2D" type="Area2D" parent="." groups=["Enemies"]]
+[node name="Area2D" type="Area2D" parent="." unique_id=382866273 groups=["Enemies"]]
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=920108974]
 position = Vector2(0, -28)
 shape = SubResource("RectangleShape2D_qi2p4")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1300625325]
 texture = ExtResource("2_md0e3")
 offset = Vector2(0, -32)
 hframes = 3
 vframes = 2
 
-[node name="HealthBar" type="ProgressBar" parent="."]
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1315748448]
 offset_left = -32.0
 offset_top = -80.0
 offset_right = 32.0

@@ -6,7 +6,7 @@ var health = 100
 var money = 100
 
 func _ready() -> void:
-	money = 100
+	money_changed.emit.call_deferred(money)
 
 func _on_enemies_spawner_spawned_enemy(enemy) -> void:
 	enemy.died.connect(add_money)

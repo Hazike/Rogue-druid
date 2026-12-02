@@ -33,7 +33,6 @@ func start_next_wave():
 	current_wave = waves.pop_front()
 	if waves.size() == 0:
 		create_new_wave(current_wave)
-	print("Wave size: %s" %current_wave.quantity)
 	if not current_wave:
 		return
 	count = 0

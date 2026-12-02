@@ -24,10 +24,8 @@ func _physics_process(delta: float) -> void:
 func get_damaged(damage, type):
 	if is_dead:
 		return
-	var health_before = health
 	health -= damage * Types.damage_table[defense_type][type]
 	health_bar.value = health
-	print("Health: %s Health After: %s Damage: %s Damage Type: %s Defense Type: %s" %[health_before, health, damage, type, defense_type])
 	if health <= 0:
 		die()
 

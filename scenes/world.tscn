@@ -96,15 +96,6 @@ waves = Array[ExtResource("9_xo05s")]([ExtResource("10_dss4m"), ExtResource("11_
 [node name="SpawnTimer" type="Timer" parent="EnemiesSpawner" unique_id=499355704]
 one_shot = true
 
-[node name="Coords" type="Label" parent="." unique_id=1633065233]
-z_index = 10
-offset_right = 72.0
-offset_bottom = 34.0
-text = "(0,0)"
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2110620961]
 position = Vector2(920, 516)
 limit_enabled = false

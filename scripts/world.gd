@@ -7,7 +7,6 @@ enum {
 
 @onready var overlap_tile: Sprite2D = $OverlapTile
 @onready var used_tiles = $Foreground.get_used_cells()
-@onready var coords_label = $Coords
 @onready var ground = $Ground as TileMapLayer
 @onready var buyphase_menu = $UI_CanvasLayer/HUD/BuyPhaseMenu
 
@@ -47,11 +46,6 @@ func update_mouse_pos():
 		overlap_tile.show()
 		overlap_tile.position = local_coords
 		overlap_tile.modulate = Color(0.0, 0.0, 0.0, 1.0)
-		
-		coords_label.show()
-		coords_label.position = local_coords
-		coords_label.text = "(%s, %s)" %[coords.x, coords.y]
-		coords_label.text += "\nGround -> Tile Source ID: %s, Tile ID: %s" %[ground.get_cell_source_id(coords), ground.get_cell_atlas_coords(coords)]
 		ghost_tower.position = local_coords
 		
 		ghost_tower.show()
@@ -62,7 +56,6 @@ func update_mouse_pos():
 		if used_tiles.has(coords):
 			ghost_tower.hide()
 	else:
-		coords_label.hide()
 		overlap_tile.hide()
 
 func switch_phase(next_phase):
